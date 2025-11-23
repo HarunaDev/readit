@@ -1,9 +1,13 @@
+"use client"
 import Link from "next/link";
 import Image from "next/image";
-import { signOut } from "@/auth";
+// import { signOut } from "@/auth";
 import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
+import {cn} from "@/lib/utils"
 
 const Header = () => {
+  const pathname = usePathname()
   return (
     <header className="my-10 flex justify-between gap-5">
       <Link href="/">
@@ -12,16 +16,19 @@ const Header = () => {
 
       <ul className="flex flex-row items-center gap-8">
         <li>
-          <form
+          {/* <form
             action={async () => {
               "use server";
 
-              await signOut();
+              // await signOut();
             }}
             className="mb-10"
           >
             <Button>Logout</Button>
-          </form>
+          </form> */}
+
+          <Link href="/library" className={cn(`cursor-pointer text-base capitalize`, pathname === '/library' ? "text-light-200" : "text-light-100")}>Library
+          </Link>
         </li>
       </ul>
     </header>
