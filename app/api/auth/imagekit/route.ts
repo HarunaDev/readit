@@ -8,7 +8,7 @@ import { NextResponse } from "next/server";
 //     urlEndpoint: config.env.imagekit.urlEndpoint,
 // )
 
-const { env: {imageKit: {publicKey, privateKey, urlEndpoint}}} = config
+const { env: {imagekit: {publicKey, privateKey, urlEndpoint}}} = config
 
 const imageKit = new ImageKit({publicKey, privateKey, urlEndpoint})
 
