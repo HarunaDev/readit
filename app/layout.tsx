@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local"
 import { Toaster } from "@/components/ui/toaster"
+import {SessionProvider} from "next-auth/react"
+import { auth } from "@/auth";
 
 
 const ibmPlexSans = localFont({
@@ -26,13 +28,16 @@ export const metadata: Metadata = {
   description: "Get books to read",
 };
 
-const RootLayout =({
+const RootLayout = async ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+
+  const session = await auth()
   return (
     <html lang="en">
+      <SessionProvider session={session}>
       <body
          className={`${ibmPlexSans.className} ${bebasNeue.variable} antialiased`} 
       >
@@ -40,6 +45,7 @@ const RootLayout =({
         {children}
         <Toaster />
       </body>
+      </SessionProvider>
     </html>
   );
 }

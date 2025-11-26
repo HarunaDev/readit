@@ -80,7 +80,7 @@ export const signUp = async (params: AuthCredentials) => {
 
     return { success: true };
   } catch (error) {
-    console.log(error, "Signup error");
-    return { success: false, error: "Signup error" };
+    console.error(error, "Signup error");
+    return { success: false, error: `an error occured during signup ${error}` };
   }
 };
