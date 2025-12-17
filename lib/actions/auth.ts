@@ -16,10 +16,10 @@ export const signInWithCredentials = async (
 ) => {
   const { email, password } = params;
 
-  const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
-  const { success } = await ratelimit.limit(ip);
+  // const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
+  // const { success } = await ratelimit.limit(ip);
 
-  if (!success) return redirect("/too-fast");
+  // if (!success) return redirect("/too-fast");
 
   try {
     const result = await signIn("credentials", {
@@ -42,10 +42,10 @@ export const signInWithCredentials = async (
 export const signUp = async (params: AuthCredentials) => {
   const { fullName, email, universityId, password, universityCard } = params;
 
-  const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
-  const { success } = await ratelimit.limit(ip);
+  // const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
+  // const { success } = await ratelimit.limit(ip);
 
-  if (!success) return redirect("/too-fast");
+  // if (!success) return redirect("/too-fast");
 
   const existingUser = await db
     .select()
@@ -68,13 +68,24 @@ export const signUp = async (params: AuthCredentials) => {
       universityCard,
     });
 
-    await workflowClient.trigger({
-      url: `${config.env.prodApiEndpoint}/api/workflows/onboarding`,
-      body: {
-        email,
-        fullName,
-      },
-    });
+    // await workflowClient.trigger({
+    //   url: `${config.env.prodApiEndpoint}/api/workflows/onboarding`,
+    //   body: {
+    //     email,
+    //     fullName,
+    //   },
+    // });
+    
+    try {
+      await workflowClient.trigger({
+        url: `${config.env.prodApiEndpoint}/api/workflows/onboarding`,
+        body: { email, fullName },
+      });
+    } catch (workflowError) {
+      console.error("Onboarding workflow failed:", workflowError);
+      // DO NOT throw
+    }
+
 
     await signInWithCredentials({ email, password });
 
